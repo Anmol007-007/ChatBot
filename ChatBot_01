@@ -1,0 +1,22 @@
+from groq import Groq
+client = Groq(api_key = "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")
+print("Type 'quit','exit','bye' to end the session ")
+
+while True:
+  user_input = input("You: ")
+  if user_input.lower() in ["quit", "exit" , "bye"]:
+
+    print("Chatbot: GoodBye!")
+    break
+  print("Chatbot: ",end="", flush =True)
+  stream = client.chat.completions.create(
+      model="qwen/qwen3-32b",
+      messages=[{"role": "system" , "content": "you are a medical chatbot."},
+          {"role":"user", "content":user_input}],
+      stream=True,
+
+  )
+  for chunk in stream:
+    if chunk.choices[0].delta.content:
+      print(chunk.choices[0].delta.content, end="", flush=True)
+  print()
